@@ -1,0 +1,20 @@
+id: food-service/order-to-table
+title: Order to table
+summary: >-
+  A seated guest orders from a server, the kitchen prepares the food, and the guest
+  pays once they've finished eating.
+model: order-to-table.bpmn
+roles: [Guest, Server, Kitchen]
+license: CC-BY-4.0
+tags: [restaurant, ordering, payment]
+naics: ["722511"]
+variants:
+  - model: variants/counter-pay-first.bpmn
+    title: Counter service, pay first
+    summary: >-
+      The guest orders and pays at the counter, then collects the food when their
+      number is called.
+    differs_by:
+      service: counter
+      payment: before
+authors: [Civic Studio]

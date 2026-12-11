@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_CounterPayFirst" targetNamespace="https://bpmn.civic.studio/food-service/order-to-table">
+  <bpmn:collaboration id="Collaboration_Process_CounterPayFirst">
+    <bpmn:participant id="Participant_Process_CounterPayFirst" name="Order to table: counter service, pay first" processRef="Process_CounterPayFirst" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_CounterPayFirst" name="Order to table: counter service, pay first" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_CounterPayFirst">
+      <bpmn:lane id="Lane_Guest" name="Guest">
+        <bpmn:flowNodeRef>Start_Arrives</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Pay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Collect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Fed</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Cashier" name="Cashier">
+        <bpmn:flowNodeRef>Task_TakeOrder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Call</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Kitchen" name="Kitchen">
+        <bpmn:flowNodeRef>Task_Prepare</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Arrives" name="Guest arrives at the counter">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_TakeOrder" name="Take order">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Pay" name="Pay">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Prepare" name="Prepare food">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Call" name="Call order number">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:manualTask id="Task_Collect" name="Collect food">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="End_Fed" name="Guest fed and paid">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Arrives" targetRef="Task_TakeOrder" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_TakeOrder" targetRef="Task_Pay" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Pay" targetRef="Task_Prepare" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_Prepare" targetRef="Task_Call" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_Call" targetRef="Task_Collect" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_Collect" targetRef="End_Fed" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_CounterPayFirst">
+    <bpmndi:BPMNPlane id="Plane_Process_CounterPayFirst" bpmnElement="Collaboration_Process_CounterPayFirst">
+      <bpmndi:BPMNShape id="Participant_Process_CounterPayFirst_di" bpmnElement="Participant_Process_CounterPayFirst" isHorizontal="true"><dc:Bounds x="160" y="0" width="1080" height="420" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Guest_di" bpmnElement="Lane_Guest" isHorizontal="true"><dc:Bounds x="190" y="0" width="1050" height="140" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Cashier_di" bpmnElement="Lane_Cashier" isHorizontal="true"><dc:Bounds x="190" y="140" width="1050" height="140" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Kitchen_di" bpmnElement="Lane_Kitchen" isHorizontal="true"><dc:Bounds x="190" y="280" width="1050" height="140" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Arrives_di" bpmnElement="Start_Arrives"><dc:Bounds x="222" y="52" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_TakeOrder_di" bpmnElement="Task_TakeOrder"><dc:Bounds x="340" y="170" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Pay_di" bpmnElement="Task_Pay"><dc:Bounds x="490" y="30" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Prepare_di" bpmnElement="Task_Prepare"><dc:Bounds x="640" y="310" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Call_di" bpmnElement="Task_Call"><dc:Bounds x="790" y="170" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Collect_di" bpmnElement="Task_Collect"><dc:Bounds x="940" y="30" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Fed_di" bpmnElement="End_Fed"><dc:Bounds x="1122" y="52" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="258" y="70" /><di:waypoint x="299" y="70" /><di:waypoint x="299" y="210" /><di:waypoint x="340" y="210" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="440" y="210" /><di:waypoint x="465" y="210" /><di:waypoint x="465" y="70" /><di:waypoint x="490" y="70" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="590" y="70" /><di:waypoint x="615" y="70" /><di:waypoint x="615" y="350" /><di:waypoint x="640" y="350" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="740" y="350" /><di:waypoint x="765" y="350" /><di:waypoint x="765" y="210" /><di:waypoint x="790" y="210" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="890" y="210" /><di:waypoint x="915" y="210" /><di:waypoint x="915" y="70" /><di:waypoint x="940" y="70" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="1040" y="70" /><di:waypoint x="1122" y="70" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

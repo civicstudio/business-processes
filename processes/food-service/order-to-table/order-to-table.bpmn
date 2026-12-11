@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_OrderToTable" targetNamespace="https://bpmn.civic.studio/food-service/order-to-table">
+  <bpmn:collaboration id="Collaboration_Process_OrderToTable">
+    <bpmn:participant id="Participant_Process_OrderToTable" name="Order to table" processRef="Process_OrderToTable" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_OrderToTable" name="Order to table" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_OrderToTable">
+      <bpmn:lane id="Lane_Guest" name="Guest">
+        <bpmn:flowNodeRef>Start_Seated</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Eat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_More</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Pay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Paid</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Server" name="Server">
+        <bpmn:flowNodeRef>Gateway_Order</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_TakeOrder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Serve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Bill</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Kitchen" name="Kitchen">
+        <bpmn:flowNodeRef>Task_Prepare</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Seated" name="Guest is seated">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Gateway_Order" name="">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:incoming>Flow_More</bpmn:incoming>
+      <bpmn:outgoing>Flow_Order</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_TakeOrder" name="Take order">
+      <bpmn:incoming>Flow_Order</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Prepare" name="Prepare food">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Serve" name="Serve food">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:manualTask id="Task_Eat" name="Eat">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="Gateway_More" name="Order more?" default="Flow_NoMore">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_More</bpmn:outgoing>
+      <bpmn:outgoing>Flow_NoMore</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Bill" name="Present bill">
+      <bpmn:incoming>Flow_NoMore</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Pay" name="Pay">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Paid" name="Guest fed and paid">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Seated" targetRef="Gateway_Order" />
+    <bpmn:sequenceFlow id="Flow_Order" sourceRef="Gateway_Order" targetRef="Task_TakeOrder" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_TakeOrder" targetRef="Task_Prepare" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Prepare" targetRef="Task_Serve" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_Serve" targetRef="Task_Eat" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_Eat" targetRef="Gateway_More" />
+    <bpmn:sequenceFlow id="Flow_More" name="Yes" sourceRef="Gateway_More" targetRef="Gateway_Order">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">The guest wants more</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_NoMore" name="No" sourceRef="Gateway_More" targetRef="Task_Bill" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_Bill" targetRef="Task_Pay" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_Pay" targetRef="End_Paid" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_OrderToTable">
+    <bpmndi:BPMNPlane id="Plane_Process_OrderToTable" bpmnElement="Collaboration_Process_OrderToTable">
+      <bpmndi:BPMNShape id="Participant_Process_OrderToTable_di" bpmnElement="Participant_Process_OrderToTable" isHorizontal="true"><dc:Bounds x="160" y="0" width="1530" height="420" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Guest_di" bpmnElement="Lane_Guest" isHorizontal="true"><dc:Bounds x="190" y="0" width="1500" height="140" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Server_di" bpmnElement="Lane_Server" isHorizontal="true"><dc:Bounds x="190" y="140" width="1500" height="140" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Kitchen_di" bpmnElement="Lane_Kitchen" isHorizontal="true"><dc:Bounds x="190" y="280" width="1500" height="140" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Seated_di" bpmnElement="Start_Seated"><dc:Bounds x="222" y="52" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Order_di" bpmnElement="Gateway_Order"><dc:Bounds x="365" y="185" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_TakeOrder_di" bpmnElement="Task_TakeOrder"><dc:Bounds x="490" y="170" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Prepare_di" bpmnElement="Task_Prepare"><dc:Bounds x="640" y="310" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Serve_di" bpmnElement="Task_Serve"><dc:Bounds x="790" y="170" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Eat_di" bpmnElement="Task_Eat"><dc:Bounds x="940" y="30" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_More_di" bpmnElement="Gateway_More"><dc:Bounds x="1115" y="45" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Bill_di" bpmnElement="Task_Bill"><dc:Bounds x="1240" y="170" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Pay_di" bpmnElement="Task_Pay"><dc:Bounds x="1390" y="30" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Paid_di" bpmnElement="End_Paid"><dc:Bounds x="1572" y="52" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="258" y="70" /><di:waypoint x="311" y="70" /><di:waypoint x="311" y="210" /><di:waypoint x="365" y="210" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Order_di" bpmnElement="Flow_Order"><di:waypoint x="415" y="210" /><di:waypoint x="490" y="210" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="590" y="210" /><di:waypoint x="615" y="210" /><di:waypoint x="615" y="350" /><di:waypoint x="640" y="350" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="740" y="350" /><di:waypoint x="765" y="350" /><di:waypoint x="765" y="210" /><di:waypoint x="790" y="210" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="890" y="210" /><di:waypoint x="915" y="210" /><di:waypoint x="915" y="70" /><di:waypoint x="940" y="70" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="1040" y="70" /><di:waypoint x="1115" y="70" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_More_di" bpmnElement="Flow_More"><di:waypoint x="1140" y="95" /><di:waypoint x="1140" y="405" /><di:waypoint x="390" y="405" /><di:waypoint x="390" y="235" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_NoMore_di" bpmnElement="Flow_NoMore"><di:waypoint x="1165" y="70" /><di:waypoint x="1202" y="70" /><di:waypoint x="1202" y="210" /><di:waypoint x="1240" y="210" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="1340" y="210" /><di:waypoint x="1365" y="210" /><di:waypoint x="1365" y="70" /><di:waypoint x="1390" y="70" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="1490" y="70" /><di:waypoint x="1572" y="70" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
