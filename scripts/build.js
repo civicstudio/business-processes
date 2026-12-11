@@ -323,6 +323,38 @@ ${pages.map((p) => `<url><loc>${SITE}${p}</loc></url>`).join("\n")}
 </urlset>
 `
 );
+// The catalog other tools read (e.g. Touchpoints' "Start from an open model"):
+// every family and model, with its page, its .bpmn URL and its roles.
+writeFileSync(
+  join(OUT, "catalog.json"),
+  JSON.stringify(
+    {
+      version: 1,
+      license: "CC-BY-4.0",
+      repository: REPO,
+      families: families.map(({ domain, meta, models }) => ({
+        id: meta.id,
+        domain,
+        title: meta.title,
+        summary: meta.summary,
+        roles: meta.roles,
+        tags: meta.tags || [],
+        naics: meta.naics || [],
+        models: models.map((m) => ({
+          title: m.title,
+          summary: m.summary,
+          base: !!m.base,
+          differs_by: m.differs_by || {},
+          page: `${SITE}${m.path}`,
+          bpmn: `${SITE}${m.path}${m.file}`,
+          source: `${REPO}/blob/main/processes/${meta.id}/${m.model}`
+        }))
+      }))
+    },
+    null,
+    2
+  ) + "\n"
+);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(join(OUT, "CNAME"), new URL(SITE).host + "\n");
 cpSync("site/assets", join(OUT, "assets"), { recursive: true });
