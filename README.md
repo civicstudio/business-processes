@@ -44,6 +44,16 @@ Add the variants people actually run, not every combination.
 
 BPMN 2.0 is an open standard from the [Object Management Group](https://www.omg.org/spec/BPMN/2.0.2/).
 
+## Building the site
+
+```
+npm install
+npm test        # lint every model and check each process.yml
+npm run build   # write the site to _site/
+```
+
+Pushes to `main` publish the site to GitHub Pages.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
