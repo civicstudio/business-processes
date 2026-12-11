@@ -1,0 +1,39 @@
+:root {
+  --ink: #1b2a2f;
+  --muted: #5a6b70;
+  --line: #d9e2e4;
+  --accent: #0f6e70;
+  --bg: #fbfcfc;
+  font-family: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+body { margin: 0; line-height: 1.55; }
+main { max-width: 64rem; margin: 0 auto; padding: 1.5rem; }
+a { color: var(--accent); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0.5rem 0; }
+h2 { font-size: 1.3rem; margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: 0.25rem; }
+.site-header { display: flex; gap: 1rem; align-items: baseline; padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); background: #fff; }
+.site-name { font-weight: 700; text-decoration: none; color: var(--ink); font-size: 1.1rem; }
+.site-tagline { color: var(--muted); }
+.site-footer { max-width: 64rem; margin: 3rem auto 2rem; padding: 0 1.5rem; color: var(--muted); font-size: 0.9rem; }
+.crumbs { color: var(--muted); font-size: 0.95rem; }
+.summary { font-size: 1.15rem; color: var(--muted); max-width: 48rem; }
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.button { display: inline-block; padding: 0.5rem 1rem; border-radius: 6px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+.button-quiet { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.canvas { height: 28rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin: 1.5rem 0; }
+.steps { padding-left: 1.5rem; }
+.step { margin: 0.35rem 0; }
+.kind { font-weight: 600; }
+.role { display: inline-block; font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 0.5rem; margin-left: 0.25rem; }
+.choices { margin: 0.25rem 0; color: var(--muted); }
+.facets { list-style: none; padding: 0; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.facets li { border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.6rem; background: #fff; }
+.facet { color: var(--muted); }
+.families { list-style: none; padding: 0; }
+.families li { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.families a { font-weight: 600; font-size: 1.1rem; }
+.families p { margin: 0.25rem 0; color: var(--muted); }
+.variant-count { font-size: 0.9rem; }
+.license { color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
