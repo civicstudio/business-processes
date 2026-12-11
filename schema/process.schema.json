@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bpmn.civic.studio/schema/process.schema.json",
+  "title": "Business process family",
+  "description": "Metadata for one process family: its base model and its variants.",
+  "type": "object",
+  "required": ["id", "title", "summary", "model", "roles", "license"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "The family's path under processes/, e.g. food-service/order-to-table.",
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+    },
+    "title": { "type": "string", "minLength": 3 },
+    "summary": {
+      "description": "One or two sentences: who it serves and how it ends.",
+      "type": "string",
+      "minLength": 20
+    },
+    "model": {
+      "description": "The base model's file, relative to this folder.",
+      "type": "string",
+      "pattern": "\\.bpmn$"
+    },
+    "roles": {
+      "description": "The lanes' roles, as named in the model.",
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "license": { "const": "CC-BY-4.0" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "naics": {
+      "description": "North American Industry Classification System codes this process belongs to.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[0-9]{2,6}$" }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["model", "title", "differs_by"],
+        "additionalProperties": false,
+        "properties": {
+          "model": { "type": "string", "pattern": "\\.bpmn$" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "differs_by": {
+            "description": "What sets this variant apart from the base, as facet: value.",
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "minProperties": 1
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title"],
+        "properties": { "title": { "type": "string" }, "url": { "type": "string", "format": "uri" } }
+      }
+    },
+    "authors": { "type": "array", "items": { "type": "string" } }
+  }
+}
